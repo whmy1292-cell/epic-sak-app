@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Epic Sak</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 16px;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .balance-box {
+      background: #0f172a;
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .balance-num {
+      font-size: 26px;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      background: #334155;
+      color: #f8fafc;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #2563eb;
+    }
+    .pack {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #0f172a;
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    .buy-btn {
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .note {
+      font-size: 12px;
+      color: #94a3b8;
+      line-height: 1.5;
+    }
+    .status-banner {
+      background: #0f172a;
+      border-right: 3px solid #38bdf8;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <h2>Epic Sak</h2>
+      <span id="user-name">مستخدم</span>
+    </div>
+
+    <div class="balance-box">
+      <div>الرصيد الداخلي الوهمي</div>
+      <div class="balance-num"><span id="sak-balance">100</span> SAK TON</div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" id="btn-shop" onclick="showTab('shop')">شراء تون وهمي</button>
+      <button class="tab-btn" id="btn-use" onclick="showTab('use')">الاستخدام</button>
+    </div>
+
+    <div id="tab-shop">
+      <div class="pack">
+        <div>
+          <strong>500 SAK TON</strong>
+          <div class="note">السعر المقرر: 0.3 TON حقيقي (وضع تجريبي)</div>
+        </div>
+        <button class="buy-btn" onclick="buyPack(500, 0.3)">شراء</button>
+      </div>
+
+      <div class="pack">
+        <div>
+          <strong>1,000 SAK TON</strong>
+          <div class="note">السعر المقرر: 0.6 TON حقيقي (وضع تجريبي)</div>
+        </div>
+        <button class="buy-btn" onclick="buyPack(1000, 0.6)">شراء</button>
+      </div>
+
+      <div class="pack">
+        <div>
+          <strong>2,000 SAK TON</strong>
+          <div class="note">السعر المقرر: 0.8 TON حقيقي (وضع تجريبي)</div>
+        </div>
+        <button class="buy-btn" onclick="buyPack(2000, 0.8)">شراء</button>
+      </div>
+
+      <div class="pack">
+        <div>
+          <strong>5,000 SAK TON</strong>
+          <div class="note">السعر المقرر: 1 TON حقيقي (وضع تجريبي)</div>
+        </div>
+        <button class="buy-btn" onclick="buyPack(5000, 1)">شراء</button>
+      </div>
+
+      <div class="pack">
+        <div>
+          <strong>10,000 SAK TON</strong>
+          <div class="note">السعر المقرر: 2 TON حقيقي (وضع تجريبي)</div>
+        </div>
+        <button class="buy-btn" onclick="buyPack(10000, 2)">شراء</button>
+      </div>
+
+      <div class="pack">
+        <div>
+          <strong>50,000 SAK TON</strong>
+          <div class="note">السعر المقرر: 3 TON حقيقي (وضع تجريبي)</div>
+        </div>
+        <button class="buy-btn" onclick="buyPack(50000, 3)">شراء</button>
+      </div>
+
+      <div class="pack">
+        <div>
+          <strong>100,000 SAK TON</strong>
+          <div class="note">السعر المقرر: 6 TON حقيقي (وضع تجريبي)</div>
+        </div>
+        <button class="buy-btn" onclick="buyPack(100000, 6)">شراء</button>
+      </div>
+    </div>
+
+    <div id="tab-use" class="hidden">
+      <div class="pack">
+        <div>
+          <strong>فتح صندوق Epic</strong>
+          <div class="note">تكلفة تجريبية: 250 SAK TON</div>
+        </div>
+        <button class="buy-btn" onclick="spendBalance(250)">فتح</button>
+      </div>
+    </div>
+
+    <div id="status-msg" class="note status-banner">جاهز للتجربة: اختر باقة لشحن رصيد SAK TON الوهمي.</div>
+  </div>
+
+  <p class="note">ملاحظة: SAK TON هو رصيد داخلي وهمي داخل التطبيق وليس عملة TON حقيقية قابلة للسحب.</p>
+
+  <script>
+    const tg = window.Telegram && window.Telegram.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      const u = tg.initDataUnsafe && tg.initDataUnsafe.user;
+      if (u && u.first_name) {
+        document.getElementById('user-name').textContent = u.first_name;
+      }
+    }
+
+    let balance = Number(localStorage.getItem('epic_sak_balance') || 100);
+    const balanceEl = document.getElementById('sak-balance');
+    const statusEl = document.getElementById('status-msg');
+
+    function renderBalance() {
+      balanceEl.textContent = balance.toLocaleString('en-US');
+      localStorage.setItem('epic_sak_balance', String(balance));
+    }
+
+    function showTab(name) {
+      document.getElementById('tab-shop').classList.toggle('hidden', name !== 'shop');
+      document.getElementById('tab-use').classList.toggle('hidden', name !== 'use');
+      document.getElementById('btn-shop').classList.toggle('active', name === 'shop');
+      document.getElementById('btn-use').classList.toggle('active', name === 'use');
+    }
+
+    function buyPack(sakAmount, realTonPrice) {
+      balance += sakAmount;
+      renderBalance();
+      statusEl.textContent =
+        'تمت إضافة ' +
+        sakAmount.toLocaleString('en-US') +
+        ' SAK TON (تجريبي — السعر المقرر لاحقاً: ' +
+        realTonPrice +
+        ' TON).';
+    }
+
+    function spendBalance(cost) {
+      if (balance < cost) {
+        statusEl.textContent = 'رصيدك غير كافٍ، اشحن باقة من قسم شراء تون وهمي أولاً.';
+        return;
+      }
+      balance -= cost;
+      renderBalance();
+      statusEl.textContent = 'تم فتح صندوق Epic وخصم ' + cost.toLocaleString('en-US') + ' SAK TON.';
+    }
+
+    renderBalance();
+  </script>
+</body>
+</html>
